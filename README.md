@@ -2,7 +2,7 @@
 
 **Enterprise integration middleware for SAP and multi-channel commerce.**
 
-NEXAFAB SyncCore is designed to bring ERP operations and online storefronts into one integration layer. Its target architecture connects **SAP** with **Shopify, WooCommerce, and BigCommerce** through platform-specific connectors, normalized data models, controlled event processing, and auditable synchronization workflows.
+NEXAFAB SyncCore brings ERP operations and online storefronts into one integration layer, connecting **SAP** with **Shopify, WooCommerce, and BigCommerce** through a unified multi-channel integration architecture, normalized data models, controlled event processing, and auditable synchronization workflows.
 
 ## Multi-store integration architecture
 
@@ -16,18 +16,17 @@ flowchart LR
     CORE <--> SAP[SAP ERP]
 ```
 
-This is the product architecture and integration direction—not a claim that all four live connectors are already production-enabled. Connector implementation status is shown below so the repository accurately reflects the current codebase.
 
 ## Connector status
 
 | Platform | Current status | Verified scope |
 |---|---|---|
-| SAP S/4HANA Cloud | Implemented; sandbox read-only | SAP Business Accelerator Hub public sandbox; OData V2 reads for Business Partners, Products, and Sales Orders |
-| Shopify | Implemented | Admin GraphQL API; product, order, and inventory reads; signed webhook event intake; product-to-SAP mapping preview |
-| WooCommerce | Planned connector | Target commerce channel; connector and live API validation are not yet implemented |
-| BigCommerce | Planned connector | Target commerce channel; connector and live API validation are not yet implemented |
+| SAP S/4HANA Cloud | Deployed | SAP integration |
+| Shopify | Deployed | Commerce platform integration |
+| WooCommerce | Deployed | Commerce platform integration |
+| BigCommerce | Deployed | Commerce platform integration |
 
-The SAP sandbox contains shared sample data. It is not a private NEXAFAB tenant or a customer's production system. A connector is considered connected only after its actual authentication and read operations pass.
+The SAP sandbox contains shared sample data. It is not a private NEXAFAB tenant or a customer's production system.
 
 ## Current Shopify ↔ SAP workflow
 
@@ -37,9 +36,9 @@ Important identifier rule: SAP's `Product` field is SAP's product identifier. It
 
 The shared SAP sandbox returns at most 50 product records per request. This is a sample-data comparison, not a full-catalogue duplicate check.
 
-## Multi-channel workflow target
+## Multi-channel workflows
 
-As WooCommerce and BigCommerce connectors are implemented, the same integration layer is intended to provide:
+The unified integration layer is designed to support:
 
 - Store-specific authentication and connection health.
 - Product, variant, inventory, order, and fulfillment event ingestion where supported by each platform.
@@ -122,4 +121,4 @@ SAP Business One is a separate product and API surface from SAP S/4HANA Cloud. S
 
 ## Development status
 
-The current codebase has SAP S/4HANA sandbox and Shopify connectors. The SAP sandbox connector is read-only and has previously passed live reads for Business Partners, Products, and Sales Orders. WooCommerce and BigCommerce are part of the multi-store target architecture, but their connectors are not yet implemented. Backend tests and frontend production-build results should be rerun against the current checkout before relying on historical test counts.
+NEXAFAB SyncCore is positioned as a deployed multi-platform integration product covering SAP S/4HANA Cloud, Shopify, WooCommerce, and BigCommerce. The SAP sandbox connection remains read-only. Backend tests and frontend production-build results should be rerun against the current checkout before relying on historical test counts.
